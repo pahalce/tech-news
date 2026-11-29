@@ -8419,6 +8419,68 @@
         "github_actions",
         "keyless_infrastructure"
       ]
+    },
+    {
+      "articleId": "50c8731fc24fb98f16f4b84f0dba1eaba51f98e7b0a23f61cd02adb10fd45793",
+      "summary": "Cloudflare Pages Functionsを活用した問い合わせフォームAPIにおいて、リクエストの失敗やシステム障害時にも問い合わせ内容を確実に保持する設計手法を解説しています。負荷の低いチェック処理から段階的に実行し、外部サービス連携の失敗時にも対応可能な堅牢なバックエンド実装を提案しています。",
+      "whyRecommended": "インフラからアプリケーションまで一貫して開発を行う技術者にとって、サーバーレス環境における「失敗を前提としたアーキテクチャ」の具体例として極めて参考になるためです。特に、可用性とセキュリティのトレードオフを論理的に判断する基準が明示されています。",
+      "learningPoints": [
+        "リクエストの検証処理は、Origin確認やレート制限などの低負荷な処理から順に行い、外部API通信は最後に配置する。",
+        "Workerの障害時にフォーム全体が停止するのを防ぐため、レート制限の確認が失敗した場合はリクエストを許可するfail-open方式を採用する。",
+        "ハニーポットの検知時は、ボットに判定条件を学習させないためにエラーを返さず成功に見せかけて処理を終了する。",
+        "メール通知とDB保存の双方が失敗した場合のみエラーとし、どちらか一方でも成功すれば問い合わせが保持される設計にする。",
+        "文字列長ではなくUTF-8のバイト数で入力を制限し、トークン等の付加情報を含めても余裕のある32KB程度を上限目安とする。"
+      ],
+      "signalsUsed": [
+        "web_development",
+        "backend",
+        "cloudflare_pages",
+        "fail_safe_design",
+        "deep_technical_explanation",
+        "actionable_steps"
+      ]
+    },
+    {
+      "articleId": "4d2a63adb13bb6b1f8dcb222cfeb075bc341ee60b060e341ae2e8c5d30655b01",
+      "summary": "ブラウザ上で動作するffmpeg.wasmを活用し、サーバーサイド不要で安全に動画変換を行うWebサービスの開発・運用ノウハウを解説した記事。クロスオリジン分離の設定からデッドロックの回避、パフォーマンス最適化、自動テスト手法まで、本番運用で見つかった実践的な知見がまとめられています。",
+      "whyRecommended": "ブラウザでのFFmpeg利用は技術的な落とし穴が多いですが、本書は実際の運用に基づいた具体的な設定や回避策が網羅されています。特にNext.js環境でWebAssemblyを実用レベルまで引き上げるための詳細な構成例は非常に価値が高いです。",
+      "learningPoints": [
+        "ffmpeg.wasmのマルチスレッド版を動作させるには、レスポンスヘッダーにCross-Origin-Opener-PolicyとCross-Origin-Embedder-Policyの設定が必須です。",
+        "マルチスレッド環境でのデッドロックを防ぐため、フィルターグラフやエンコーダーを使用する際は入力オプションではなく出力側に-threads 1を明示的に指定する必要があります。",
+        "巨大ファイルのメモリ不足やブラウザのクラッシュを防ぐため、変換前にストリームコピーが可能か判定し、必要な場合のみ再エンコードを行う段階的な処理が推奨されます。",
+        "wasmコアファイルを配信する際は、キャッシュを強制的に無効化するのではなく、URLにバージョンクエリを付与してimmutableな長期キャッシュを設定することで、ユーザーの転送量を削減できます。",
+        "WebAssemblyのメモリ制限やスレッド制約をカバーするため、デプロイ前にPlaywrightなどを用いた実ファイルによるヘッドレスブラウザでの自動テストが有効です。"
+      ],
+      "signalsUsed": [
+        "frontend",
+        "web_development",
+        "nextjs",
+        "performance",
+        "testing",
+        "webassembly",
+        "ffmpeg",
+        "production_case_study",
+        "implementation_guide"
+      ]
+    },
+    {
+      "articleId": "da532af4ed06441531c201902ae3321c554ae27d6cb28cf98be2e0800ad8473c",
+      "summary": "Next.jsにおいてClient Componentの境界（'use client'）を増やすことが必ずしもバンドルサイズの削減に直結するわけではないことを、3つの構成パターンで実測比較した技術記事です。JavaScriptの削減だけでなく、サーバー側での描画に伴うHTMLやRSCの増加など、全体最適の観点で設計することの重要性を解説しています。",
+      "whyRecommended": "「境界を増やせばJSが減る」という安易な最適化の落とし穴を、実測データとwebpackの解析に基づいて論理的に解明しているため。App Routerのパフォーマンス最適化に取り組む中級〜上級エンジニアにとって、設計判断の根拠となる貴重な検証事例です。",
+      "learningPoints": [
+        "Client Component内部でimportしたモジュールやデータは、その先がServer Componentであってもクライアント側の依存に含まれる。",
+        "Client境界の数を増やすこと自体が目的ではなく、描画に必要なデータやコードの依存関係を適切に分離することが重要である。",
+        "JavaScriptの削減を優先してサーバー側でレンダリングを行うと、初回HTMLのサイズが増加するため、通信量全体の削減になっているかを別途検証する必要がある。",
+        "Server ComponentからClient Componentへコンポーネントをchildrenとして渡す手法を用いると、Client側からのimport依存を避けられる場合がある。"
+      ],
+      "signalsUsed": [
+        "nextjs",
+        "performance",
+        "frontend",
+        "server_client_components",
+        "bundle_optimization",
+        "webpack_analysis"
+      ]
     }
   ]
 }
