@@ -8481,6 +8481,70 @@
         "bundle_optimization",
         "webpack_analysis"
       ]
+    },
+    {
+      "articleId": "78f3e50578b69f36ba8074c2a67740d21f4c8b19689c266cb2c2998c0a39eeae",
+      "summary": "2026年時点の主要なOpenAPIコード生成ライブラリ4種（openapi-typescript, Hey API, Orval, Kubb v5）を徹底比較した技術記事です。生成速度や生成コードの構造、エラーハンドリングの設計思想、拡張性の違いを実測値に基づいて解説しています。",
+      "whyRecommended": "フロントエンド開発においてOpenAPIの活用は標準的ですが、生成ツール選定はDXに直結する重要課題です。著者が実プロジェクトでの運用経験を踏まえ、Kubb v5のような新鋭のアーキテクチャまで深く考察しているため、現時点での技術選定における信頼できる資料となります。",
+      "learningPoints": [
+        "Kubb v5は共有ASTを持つプラグイン設計を採用しており、ファイル名の変更や特定のコード置換などのカスタマイズが容易である。",
+        "Hey APIとKubb v5は、以前と比較して生成速度が大幅に改善されており、いずれも実用的なパフォーマンスを発揮する。",
+        "エラーハンドリングにおいて、Kubb v5はResult型ベースの処理や.unwrap()メソッドをサポートしており、より柔軟な型安全性を確保できる。",
+        "生成されたコードの型安全性については、デフォルトではどれも不正なレスポンスを許容する可能性があるため、Runtime Validationの導入が重要である。",
+        "コード生成ツールを選ぶ際は、生成速度だけでなく、API変更時の差分量や、プロジェクト全体で共有可能な共通ルールを定義できる拡張性が重要である。"
+      ],
+      "signalsUsed": [
+        "openapi_codegen_comparison",
+        "kubb_v5_evaluation",
+        "deep_technical_explanation",
+        "tradeoff_analysis",
+        "measured_results"
+      ]
+    },
+    {
+      "articleId": "5808bccbd5df6a62a1855b4b9d8c4228f30902e201c702708e5ec63a71a57ed6",
+      "summary": "Tailwind CSS v3からv4への移行時に発生した、CSSカスケード層の変化によるダークモード崩れやレイアウト差異の解決策を解説した記事です。ツールに頼りきらず、ビルド結果をコードで比較検証する堅実な移行プロセスが紹介されています。",
+      "whyRecommended": "Tailwind v4へのアップデート時に直面しやすいCSS優先順位の問題を、実際の運用環境での失敗例と具体的な解決コードを用いて解説しているため、実務で移行を検討している開発者にとって非常に参考になります。",
+      "learningPoints": [
+        "Tailwind v4は標準CSSの@layerを採用しており、詳細度よりも層の順序が優先されるため、v3までの挙動と競合しやすくなる。",
+        "自作CSSをutilities層の中に配置し、前後で分割してインポートすることで、ダークモード用の置換ルールとユーティリティの優先順位を適切に制御できる。",
+        "v4ではspace-yの仕様やtextサイズの行間定義が変更されており、見た目が同じでもページの総高さやマージンの相殺に影響が出る。",
+        "v4のoklchカラーフォーマットは従来のrgb表記と異なるため、コントラスト検査ツールなどはcanvasを使ってピクセル値から色を再取得する必要がある。",
+        "UI移行の正確な検証には、スクリーンショット比較ではなく、旧ビルドと新ビルドの各要素の位置や大きさをDOM順に比較するスクリプトを用いるのが有効である。"
+      ],
+      "signalsUsed": [
+        "tailwind_css",
+        "css_layers",
+        "migration_guidance",
+        "visual_regression_testing",
+        "real_world_experience",
+        "deep_technical_explanation"
+      ]
+    },
+    {
+      "articleId": "2bf77ce8be95e01af92b8fe74d8e8f39b98c09c9950b9387de893a6dddbb8a4f",
+      "summary": "この記事は、試験対策サイトの解説文をHTML文字列から「JSON形式の構造化データ（部品の並び）」へ移行した事例を解説しています。Reactコンポーネントで描画する設計を採用し、AIエージェントを活用した安全な大量データ移行の手法を共有しています。",
+      "whyRecommended": "HTML文字列の流し込み（dangerouslySetInnerHTML）を廃止し、型安全かつデータ駆動なUI設計へ移行する具体的なアプローチが網羅されています。特にAIによる大規模なリファクタリングを品質管理を担保しつつ成功させる実用的なプロセスが示されており、開発生産性と安全性を両立したいエンジニアにとって極めて参考になる内容です。",
+      "learningPoints": [
+        "解説データを「HTML文字列」ではなく、あらかじめ定義されたブロック型（段落・箇条書き・表・図など）のJSON配列で保持することで、セキュアなレンダリングが可能になる。",
+        "TypeScriptの判別可能なユニオン型と、バリデーション関数（checkExpl）を組み合わせることで、実行時エラーを防ぎデータ構造の整合性を担保できる。",
+        "表や図の描画をReactコンポーネントに任せ、太字などの装飾も文字列を分解して配列として扱うことで、安全な表示と柔軟なスタイル制御を実現できる。",
+        "AIによる書き直しでは「元の情報にないものを足さない」「情報を落とさない」というルールを徹底し、別のAIエージェントに照合させることで79箇所のミスを事前に修正できた。",
+        "古いデータ形式と新しいデータ形式を変換関数で吸収することで、既存サイトを止めずに段階的なリプレイスを可能にする設計が有効である。"
+      ],
+      "signalsUsed": [
+        "frontend",
+        "react",
+        "typescript",
+        "llm",
+        "production_case_study",
+        "deep_technical_explanation",
+        "code_examples",
+        "reusable_implementation_pattern",
+        "data_structure_design",
+        "ai_assisted_refactoring",
+        "security_by_design"
+      ]
     }
   ]
 }
