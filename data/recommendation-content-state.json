@@ -8545,6 +8545,85 @@
         "ai_assisted_refactoring",
         "security_by_design"
       ]
+    },
+    {
+      "articleId": "a536a7f61dba060adc3720d9e160f4fdacf527ba5733636ff91eb7f6b2f4a3c4",
+      "summary": "Next.jsとFastAPIを組み合わせた生成AI判断支援システムの構築を通じ、AIを活用した業務アプリ開発における設計・品質管理手法を解説しています。AIの出力検証や、競合状態を考慮したトランザクション管理、開発・テスト環境の分離といった実践的な知見がまとめられています。",
+      "whyRecommended": "生成AIを単なるツールとしてではなく、業務ワークフローに組み込む際の「AI分析」「業務ルール」「承認者」の責務分離や、堅牢なバックエンド設計が具体的に示されており、実務レベルのAIアプリ開発を目指す方に適しているため。",
+      "learningPoints": [
+        "AI分析結果のデータ構造をJSON Schemaで定義し、Pydanticのextra='forbid'で未定義フィールドを排除することで、AIからの不正な出力を防ぐことができる。",
+        "SQLAlchemyのwith_for_update()を使用し、行ロックをかけてから権限や状態を確認することで、同時承認などの競合によるデータ不整合を回避できる。",
+        "AIアダプターパターンにより外部APIのインターフェースを抽象化することで、開発・テスト環境では固定応答を返し、実環境でOpenAI APIを呼ぶ構成が実現できる。",
+        "CLIツールの出力に含まれるANSIエスケープシーケンスを正規表現で除去することで、GitHub Actions等のCI環境においても出力の一貫性を確保できる。",
+        "テストDBにtmpfsを利用し、初期データ投入の冪等性を確保することで、開発用データに依存しない再現性の高いテスト環境を構築できる。"
+      ],
+      "signalsUsed": [
+        "nextjs",
+        "fastapi",
+        "ai_engineering",
+        "testing",
+        "production_case_study",
+        "deep_technical_explanation",
+        "reusable_implementation_pattern"
+      ]
+    },
+    {
+      "articleId": "1349080cc2e5f6b4ef4084548767499c1af875a025fb764a723f7a788369247b",
+      "summary": "ReactとVueで共通のデザインシステムを構築する際、フレームワークの違いによる挙動の差異を防ぐ手法を紹介しています。共通仕様書（スペック）とEARS構文を導入し、実装方法ではなく「保証する動作」をテストで検証するスペック駆動開発の取り組みです。",
+      "whyRecommended": "マルチフレームワーク環境で発生しがちな「仕様の不一致」を、単なるコードの共通化ではなく、ドキュメント管理とテスト戦略で解決する実践的なアプローチが学べるためです。",
+      "learningPoints": [
+        "共通仕様書（スペック）には動作の保証範囲を書き、具体的な実装やテスト方法は各フレームワークの設計書に分離して管理する。",
+        "EARS（Easy Approach to Requirements Syntax）を用いて、条件と動作が明確な文章にすることで実装の解釈揺れを防ぐ。",
+        "コンポーネントの仕様変更時は、コードの書き換え前にまず共通スペックを更新し、それに基づいてテストコードを修正する手順を踏む。",
+        "テストコードの堅牢性を確認するために、意図的に仕様に反する実装（例：disabled属性の削除）を行い、テストが確実に失敗することを確認する。",
+        "AIに作業を依頼する際は、参照資料、確認する動作の定義、実行コマンド、期待する結果を具体的に指示し、結果を人が検証するプロセスを構築する。"
+      ],
+      "signalsUsed": [
+        "frontend",
+        "react",
+        "web_development",
+        "design_system",
+        "vue_js",
+        "testing"
+      ]
+    },
+    {
+      "articleId": "ccf6c24c56a00dec4ecbe0fb13a8d1b553ad99c11ee81793a3d590507f6343ea",
+      "summary": "iPhoneのSafariはCSSのword-break: auto-phraseに非対応であるため、日本語の文章が不自然な位置で折り返される課題があります。この記事では、BudouXで文節の切れ目にゼロ幅スペース(ZWSP)を挿入し、Safari上でも適切に改行させるためのReact向けの堅牢な実装手法を解説しています。",
+      "whyRecommended": "フロントエンド開発におけるCSSのブラウザ間差異を解決するための、実践的かつ高度な手法が紹介されています。特にReactのレンダリングライフサイクルを壊さず、MutationObserverやWeakMapを活用したDOM操作のベストプラクティスは、中〜上級エンジニアにとって非常に参考になります。",
+      "learningPoints": [
+        "Safariがword-break: auto-phraseに未対応の場合、BudouXで文節を判定しZWSPを挿入した上で、word-break: keep-allを指定することで改行位置を制御できる。",
+        "React管理下のDOMを破壊しないためには、要素を追加せずテキストノードのnodeValueのみを書き換え、属性管理にはclassNameではなくdata-*属性を使用するのが有効である。",
+        "MutationObserverとrequestAnimationFrameを組み合わせることで、動的に変更されるDOMに対してもパフォーマンスを維持しながら効率的に処理を適用できる。",
+        "長い文章に対して文節折り返しを適用すると右端が不揃いになるため、60文字以下の短い要素に限定し、長い文章にはtext-wrap: prettyを用いるのが望ましい。",
+        "Intl.Segmenterを用いてブラウザ側の語彙判定ロジックと実測を行うことで、不自然な改行がどれだけ減少したかを定量的に検証できる。"
+      ],
+      "signalsUsed": [
+        "frontend",
+        "web_development",
+        "react",
+        "nextjs",
+        "performance",
+        "intermediate",
+        "advanced",
+        "implementation_guide",
+        "production_case_study",
+        "deep_technical_explanation",
+        "tradeoff_analysis",
+        "edge_cases",
+        "code_examples",
+        "measured_results",
+        "real_world_experience",
+        "reusable_implementation_pattern",
+        "actionable_steps",
+        "developer_productivity",
+        "specific_problem",
+        "concrete_technology_named",
+        "css_polyfill",
+        "japanese_typography",
+        "mutation_observer",
+        "budoux"
+      ]
     }
   ]
 }
