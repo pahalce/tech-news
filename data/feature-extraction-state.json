@@ -224570,6 +224570,81 @@
       "articleId": "3d0990b89e8cc77ee391de0e394e21d029e87dcd3dde9f4f91bf3098423289b5",
       "attemptedAt": "2026-11-05T00:43:11.375Z",
       "message": "The operation was aborted due to timeout"
+    },
+    {
+      "articleId": "5d90dac3195596e5294c934fe95ae6882a6975c2f47e7383ca67565190a4785e",
+      "attemptedAt": "2026-12-03T20:22:46.712Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "5530903c79b977f2398e29809cf472c5c1a4f16c451d75c7e5bcc19a465c7471",
+      "attemptedAt": "2026-12-03T20:22:54.643Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "470b2c20cf19f81d895aac6d4e53cb75c78dde0fe6f2ccc7865104296a390746",
+      "attemptedAt": "2026-12-03T20:23:03.212Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "1550cb1bce61679a79a06cea7856a3a45c91b23a10278daa3ce352ba67cd88c6",
+      "attemptedAt": "2026-12-03T20:23:24.433Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "9453fcc4c7c9e2eb3ea77393e2b8e88c8b1c069bf2e1125c8d7de184f6354950",
+      "attemptedAt": "2026-12-03T20:23:32.820Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "488eafc9ad7ee3ad2edd8a5bc5b506bd66e5dd5c700d0c2993c0f214bbbc0e6b",
+      "attemptedAt": "2026-12-03T20:23:40.664Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "008bb92aee6c4b6d2ce62db65b9eb2087b10dc859409bc966d0b7b5b6946a194",
+      "attemptedAt": "2026-12-03T20:23:51.677Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "479e60f5de8ae2c71c369c08a0b923e2b6165086631ba2aa721711a780c08f68",
+      "attemptedAt": "2026-12-03T20:23:59.376Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "d125dbf094f12a0d65325466ab001f26689414820d731d714667b08464c9d181",
+      "attemptedAt": "2026-12-03T20:24:07.059Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "740118433cd5353f9c77e10b7dcfec2848a1f2f43441f2f0fa45d8981c410228",
+      "attemptedAt": "2026-12-03T20:24:15.573Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "90bd179a5aab53b575b566ff074761bb08f6dbeb93a69854ff361e3a41a0a333",
+      "attemptedAt": "2026-12-03T20:24:23.130Z",
+      "message": "Failed after 3 attempts. Last error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 36.881433527s."
+    },
+    {
+      "articleId": "9820569fbd628354df4b07c35e0f93412aca09f8a33697915585096d7da027ae",
+      "attemptedAt": "2026-12-03T20:24:30.213Z",
+      "message": "Failed after 3 attempts. Last error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 29.796754941s."
+    },
+    {
+      "articleId": "8f7a47fa8f51b5f6105fc19f3f4cd12894851e6851e9efc7a532eee81505ccd5",
+      "attemptedAt": "2026-12-03T20:24:37.685Z",
+      "message": "Failed after 3 attempts. Last error: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 22.325006372s."
+    },
+    {
+      "articleId": "b1561636e4d9ab7c5101b44530fc23fcf08f0fbdf093a4e6fc1e7b0a54cec028",
+      "attemptedAt": "2026-12-03T20:24:45.405Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "articleId": "16cd9c475d94ef782efc540800f190f6848ad40a2d253302e45224f48dbd86b0",
+      "attemptedAt": "2026-12-03T20:24:58.309Z",
+      "message": "Failed after 3 attempts. Last error: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
     }
   ]
 }
