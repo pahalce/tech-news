@@ -8680,6 +8680,62 @@
         "deep_technical_explanation",
         "code_examples"
       ]
+    },
+    {
+      "articleId": "930cad516c8ab0d76a4671708a6bd1a01fb6a1795a41912b6682fffb81c3cceb",
+      "summary": "Cloudflare上の長いキャッシュ（immutable）設定において、クエリ文字列（?v=）によるキャッシュバスティングの運用順序を誤ると、新しいURLに対して古いコンテンツが長期間キャッシュされるリスクがあります。この記事では、デプロイ順序が引き起こす障害の仕組みと、ハッシュベースのファイル名への切り替えによる根本解決策を解説しています。",
+      "whyRecommended": "immutableキャッシュを活用したCDN構成における典型的な落とし穴を、実体験ベースで詳細に解説しており、フロントエンドのデプロイ戦略を再考する上で非常に有益な知見が得られるため。",
+      "learningPoints": [
+        "デプロイ完了前に新しいURL（?v=new）へのアクセスが発生すると、CDNが空のキャッシュや古いコンテンツを新しいURLに紐付けて永続キャッシュしてしまう可能性がある。",
+        "クエリ文字列ではなくファイル名自体にハッシュ値を埋め込むことで、存在しないパスに対する誤ったキャッシュ生成を防止できる。",
+        "発生した障害の確認には、curlコマンドでキャッシュのハッシュ値を直接取得し、実際のデプロイ成果物と照合するのが有効である。",
+        "キャッシュの不整合が起きた際は、CDN上のパージを行うだけでなく、ブラウザ側に残存するキャッシュを無効化するために、トークンを再更新する必要がある。"
+      ],
+      "signalsUsed": [
+        "cache_busting",
+        "cdn_configuration",
+        "immutable_caching",
+        "real_world_experience",
+        "failure_example"
+      ]
+    },
+    {
+      "articleId": "d8ebfae33931cf90909f71dabd0895450a2234f3c5f2330f307fbbb538a8cf4a",
+      "summary": "Next.js 16におけるキャッシュの挙動を、取得元の呼び出し回数とレスポンス内容を計測することで詳細に分解・検証した技術レポートです。Request MemoizationやData Cacheといった複数のキャッシュ層が、どのような操作で機能し、どのように区別できるかを実験を通して解説しています。",
+      "whyRecommended": "Next.jsのキャッシュ機構は複雑でデバッグが困難になりがちですが、本書は抽象的な議論ではなく、実際のカウンターを用いた観測データに基づいた構成になっており、エンジニアが実務でキャッシュトラブルを切り分ける際の指針として非常に質が高いです。",
+      "learningPoints": [
+        "Next.jsのキャッシュを調査する際は、ブラウザの「戻る」操作、同一レンダー内の重複、HTTPリクエストごとの再利用を分けて記録することが重要です。",
+        "connection()関数を使用して動的レンダリングを強制した場合でも、fetchのキャッシュオプションやレンダリング層に応じてデータが再利用されるケースが存在します。",
+        "レスポンスヘッダーの「x-nextjs-cache: HIT」の有無だけでData Cacheの有効・無効を判断することはできず、取得元への到達回数と照らし合わせる必要があります。",
+        "router.refresh()はサーバー側のキャッシュを無効化するものではないため、キャッシュ設定によっては古いデータが返り続ける可能性があります。"
+      ],
+      "signalsUsed": [
+        "deep_technical_explanation",
+        "experimentation",
+        "cache_debugging",
+        "measured_results",
+        "code_examples"
+      ]
+    },
+    {
+      "articleId": "6f6f164cbf86d1f1e1c6aea863d5f75501b14ad57f97d60b1ed76264fc14b682",
+      "summary": "Reactアプリケーションにおける「配置」「依存関係」「振る舞い」の3軸を整理し、機能単位の分割と純粋な計算の分離を両立する「Functional Vertical Slice Architecture (FVSA)」を提案する技術記事です。既存のアーキテクチャの知見を統合し、現代のWebフロントエンド開発に適した設計原則を解説しています。",
+      "whyRecommended": "フロントエンドのディレクトリ構造や設計指針に悩む開発者にとって、Vertical SliceやFSD、FCISといった先行概念を実用的なルールとして再構築しており、非常に学びが多く実践的だからです。",
+      "learningPoints": [
+        "コードの配置は技術的な分類ではなく、一緒に変更される単位（Colocation）を基準に行う。",
+        "アプリケーションの処理を、計算を担う「Functional Core」と副作用を担う「Imperative Shell」に分離することでテスト容易性を高める。",
+        "共通機能は水平レイヤーとして独立させるが、各機能の意思決定ロジックはあえて機能をまたがず近くに配置する。",
+        "依存関係を制御するため、ドメインモデルはデータアクセス層やReact自体に依存させない構造にする。",
+        "副作用を減らすために、既存状態から計算可能な値をわざわざ別の状態として管理（同期）しない。"
+      ],
+      "signalsUsed": [
+        "architecture_explanation",
+        "deep_technical_explanation",
+        "tradeoff_analysis",
+        "code_examples",
+        "comparison",
+        "architecture_decision_support"
+      ]
     }
   ]
 }
