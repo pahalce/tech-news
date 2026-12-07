@@ -8736,6 +8736,66 @@
         "comparison",
         "architecture_decision_support"
       ]
+    },
+    {
+      "articleId": "2d604a0e7aa55540ec729c6e7b9cd099b33b24e6988bd37cb0575a404243fb7a",
+      "summary": "自作Webアナリティクスツールを本番環境で運用する際に直面した、ブラウザの自動翻訳やAIブラウザによる計測ノイズ、UI要素の干渉といったトラブル事例を紹介しています。それぞれの課題に対する具体的な回避策を、実装コードを交えて解説しています。",
+      "whyRecommended": "本番環境でのドッグフーディングで得られた「ローカル環境では再現しにくいエッジケース」に対する具体的な対策がまとめられており、フロントエンド開発者が計測系ツールを実装する際の非常に実践的な知見となるためです。",
+      "learningPoints": [
+        "Chromeの自動翻訳によるDOM改変は、html要素のclassList（translated-ltrなど）やlang属性の変化を監視することで検出できる。",
+        "PlaywrightやPuppeteerなどの自動化ツールによる計測ノイズは、navigator.webdriverの値を判定することで初期段階でフィルタリング可能である。",
+        "計測対象から除外したいUI部品には、data-mt-ignoreのような専用属性を付与し、その要素以下を走査対象から外す仕組みを実装すると効率的である。",
+        "自動翻訳の影響を防ぐために、重要なHTML要素にはtranslate=\"no\"属性を併用することで表示崩れや翻訳誤検知を防止できる。"
+      ],
+      "signalsUsed": [
+        "frontend",
+        "typescript",
+        "web_development",
+        "production_case_study",
+        "implementation_guide",
+        "edge_cases",
+        "code_examples",
+        "web_analytics",
+        "browser_automation"
+      ]
+    },
+    {
+      "articleId": "bca3d56fec59e6cf843dc6841a48edbcb89c581a04bef291dae1db00fc5a8749",
+      "summary": "業務システムにおいて「保存」と「業務完了」を混同させないための状態設計手法を解説しています。バックエンドで状態管理を完結させ、フロントエンドの表示と実際のデータを同期させるUI設計の重要性を説いています。",
+      "whyRecommended": "業務システムの複雑な状態遷移を、TypeScriptによる型定義やステートマシン設計で解決するアプローチが極めて具体的であり、設計の妥当性を保つための論理構成が非常に参考になるため。",
+      "learningPoints": [
+        "データの「状態」と「操作可能なアクション」を事前に定義し、それに基づいた画面UIとボタンの表示制御を行うべきである。",
+        "状態が変化することで表示内容や許可される操作が切り替わるかを基準に状態を分類し、不要な複雑化を防ぐ。",
+        "フロントエンドでの先読み表示は同期ズレの原因となるため、バックエンドの処理結果を正として画面状態を更新する。",
+        "TypeScriptのRecord型を用いて、許容される状態遷移を明示的に定義することで、不正な操作や設計漏れを防止できる。",
+        "通信エラー発生時など、処理失敗時におけるデータの状態と画面表示の整合性を考慮した設計が必要である。"
+      ],
+      "signalsUsed": [
+        "frontend",
+        "web_development",
+        "typescript",
+        "state_machine_design",
+        "ui_ux_consistency",
+        "business_logic_synchronization"
+      ]
+    },
+    {
+      "articleId": "9820569fbd628354df4b07c35e0f93412aca09f8a33697915585096d7da027ae",
+      "summary": "FastAPIとasyncpgを組み合わせる際に、データベースの接続数やクエリ実行の効率化を図るための実践的なアーキテクチャを紹介しています。Lifespanイベントによるリソース管理や、Prepared Statementの活用によるオーバーヘッド削減の具体的な実装例を解説しています。",
+      "whyRecommended": "FastAPIを用いたバックエンド開発において、パフォーマンスを最大化するための標準的な構成手法と、イベントループをブロックさせないための具体的なベストプラクティスが網羅されているためです。",
+      "learningPoints": [
+        "FastAPIのライフサイクル管理には@app.on_eventの代わりに非同期処理が容易なlifespanコンテキストマネージャを使用するのが推奨されます。",
+        "asyncpg.create_poolで接続プールを作成する際、min_sizeとmax_sizeを適切に調整することでサーバーのオーバーロードを防げます。",
+        "pool.prepare()を使用してPrepared Statementを活用すると、クエリのパース処理が省略され実行効率が向上します。",
+        "イベントループの停止を防ぐため、同期関数を呼び出さず、CPU集約的なタスクはasyncio.to_threadで別スレッドに逃がす必要があります。"
+      ],
+      "signalsUsed": [
+        "backend",
+        "performance",
+        "async_programming",
+        "database_pooling",
+        "implementation_guide"
+      ]
     }
   ]
 }
