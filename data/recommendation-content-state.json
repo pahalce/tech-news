@@ -8796,6 +8796,71 @@
         "database_pooling",
         "implementation_guide"
       ]
+    },
+    {
+      "articleId": "12b1a67f6a7920dd87515cb2dd0832c063b282c2692578d76f6b0957122c61d8",
+      "summary": "本書は、Node.js組み込みのSQLiteとCloud Runを活用し、個人開発で低コストな運用を実現したSNSの設計事例です。外部マネージドDBを使わず、サーバーレス環境で継続的なサービスを運営するための具体的なアーキテクチャが解説されています。",
+      "whyRecommended": "サーバーレス環境におけるストレージの制約や、個人開発におけるコスト最適化とUX向上のトレードオフが非常に実践的で、中級者以上のエンジニアにとって参考になるアーキテクチャ事例だからです。",
+      "learningPoints": [
+        "Firebase Hosting経由でCloud Runを利用する場合、__session以外のCookieはキャッシュ層で除去されるため、未登録ユーザーの識別も__session Cookie内に行う必要がある。",
+        "Cloud Runのデフォルト環境はUTCだが、プログラムでJSTを厳密に扱うために、UTCのミリ秒に9時間を加算して日付や時間を取得する共通ヘルパーを用いる。",
+        "外部マネージドDBのコストを避けるため、Node.js組み込みのSQLiteをWALモードで利用し、GCSへの定期スナップショットでデータを永続化する。",
+        "AI推論コストを抑えるため、共通の投稿は一括生成して予約配信し、返信時は過去の文脈を要約・圧縮してトークン量を最適化している。"
+      ],
+      "signalsUsed": [
+        "nextjs",
+        "web_development",
+        "backend",
+        "production_case_study",
+        "architecture_explanation",
+        "tradeoff_analysis",
+        "edge_cases",
+        "constraints_explained",
+        "real_world_experience",
+        "architecture_decision_support",
+        "operationally_applicable",
+        "personal_development",
+        "cost_optimization",
+        "sqlite",
+        "cloud_run"
+      ]
+    },
+    {
+      "articleId": "8dfa55c6489447357ae4129b8aaf8795af7b80a5fb282fff9c2bfe432e106b97",
+      "summary": "Web Audio APIを活用したスマホスピーカー水抜きツールの実装手法と、保守性を高める多言語対応のSSR設計を解説しています。音のポップノイズを回避するスケジューリングや、JSを複製せずにi18nを実現するdata-i18n属性の活用法が学べます。",
+      "whyRecommended": "技術的に難易度の高いWeb Audio APIの制御と、現実的な運用のためのSSR構成という二つの実用的な知見が組み合わさっており、フロントエンドエンジニアにとって非常に示唆に富む内容です。",
+      "learningPoints": [
+        "iOS Safariでサイレントモードを無視して音を鳴らすには、navigator.audioSession.typeをplaybackに設定する必要がある。",
+        "スピーカーの水抜きには、端末の筐体が効率よく共振する165Hz付近のサイン波を利用するのが有効である。",
+        "Web Audio APIでポップノイズを防ぐには、cancelAndHoldAtTimeで波形を保持しつつsetTargetAtTimeで滑らかにゲインを0まで下げる処理が適している。",
+        "多言語対応においてJSファイルをロケールごとに複製せず、サーバーサイドで生成したHTMLのdata-i18n属性から動的な文字列のみを読み込むことで、保守性を大幅に向上できる。"
+      ],
+      "signalsUsed": [
+        "web_audio_api",
+        "ssr_i18n_architecture",
+        "ios_safari_quirks",
+        "reusable_implementation_pattern"
+      ]
+    },
+    {
+      "articleId": "aca469025ebb3ac08458849339af17556aab155939a36e07ad700c1cdb43d63e",
+      "summary": "AIエージェントによるブラウザ動作確認の効率を最大化するため、Playwright CLIとMCPを含む5つのツールを比較計測したレポートです。トークン量、時間、費用、操作回数の観点から、各ツールの実用的なトレードオフを検証しています。",
+      "whyRecommended": "技術選定の際に曖昧になりがちな「どちらが軽量か」という疑問に対し、実際のシナリオに基づいた定量データで答えているためです。開発現場でのツール選定における意思決定を強力にサポートする良質な比較検証記事です。",
+      "learningPoints": [
+        "動作確認中のトークン量と費用はPlaywright CLIが有利だが、時間と操作回数はPlaywright MCPの方が少ない傾向にある。",
+        "Claude Codeなどのエージェント環境では、ToolSearchの有無がMCPのトークン消費量に劇的な差を生む。",
+        "CLI版はコマンドをパイプなどでつなぐため操作回数が増えやすく、MCP版は1回の呼び出しでまとめて処理できるため操作回数が少なく済む。",
+        "どれか1つを導入するなら、性能バランスが良くブラウザ非使用時のオーバーヘッドもほぼ皆無なPlaywright CLIが推奨される。",
+        "バグの発見能力自体にツール間の大きな差はなく、あくまでコストや速度といった「効率面」で比較検討すべきである。"
+      ],
+      "signalsUsed": [
+        "playwright",
+        "mcp",
+        "claude_code",
+        "token_optimization",
+        "comparative_evaluation",
+        "measured_results"
+      ]
     }
   ]
 }
