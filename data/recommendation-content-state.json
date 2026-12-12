@@ -8861,6 +8861,68 @@
         "comparative_evaluation",
         "measured_results"
       ]
+    },
+    {
+      "articleId": "41e40158aaddacce748785aca52ffca4d4a4f2a8f10d48d841a86aa712515019",
+      "summary": "Web Share Targetで共有されたPOSTリクエストを、サーバーを介さずService Workerで直接キャッチする方法を解説しています。ファイルをCache Storageに一時保管し、GETページへリダイレクトさせることで、サーバー負荷を抑えつつクライアントサイドでの一貫したアップロード処理を実現しています。",
+      "whyRecommended": "PWAにおけるWeb Share Targetの難所である「サーバーサイドでの巨大データ処理」と「アップロードロジックの重複」を、Service WorkerとCache Storageを活用してスマートに解決する非常に実践的な実装ガイドであるため。",
+      "learningPoints": [
+        "Web Share Targetで受け取ったPOSTデータをService Workerのfetchイベントで横取りし、Cache Storageを一時的な受け渡し場所として利用できる。",
+        "POST後の応答として303リダイレクトを使用することで、再読込による意図しないデータの二重作成を防ぎ、ログインセッションも維持できる。",
+        "Service Workerのactivateイベントはsw.jsが更新される時しか発生しないため、データ掃除のロジックは共有受信の都度実行する関数にも含める必要がある。",
+        "動的なアプリでは、HTMLのキャッシュによる不整合を防ぐため、Service Worker側では共有POSTの処理以外を一切行わないという設計方針が有効である。",
+        "共有元アプリによってfile.typeが空になる可能性があるため、ファイル種別は独自メタデータとしてJSONに保存しておくのが安全である。"
+      ],
+      "signalsUsed": [
+        "service_worker",
+        "web_share_target",
+        "pwa",
+        "cache_storage",
+        "deep_technical_explanation",
+        "reusable_implementation_pattern"
+      ]
+    },
+    {
+      "articleId": "c5021d62112d9d148f0b0e22f07167c2b4b705944ca253d2231404ac7bd047b6",
+      "summary": "anomalyco/tearは、並行処理や状態遷移のバグを再現し、それを回帰テストとして保存できるテスト基盤です。操作の候補と事後条件を与えるだけで失敗手順を探索し、最短の手順まで自動圧縮して確定的なテストコードを生成します。",
+      "whyRecommended": "並行処理の競合や非同期処理の順序問題など、再現が困難なバグを効率的に特定・固定化する手法は、大規模なバックエンド開発において極めて重要であるため。",
+      "learningPoints": [
+        "テストの失敗を見つけた際、失敗に関係のないステップを自動で削ぎ落とす「シュリンク」により、最短の再現手順を自動生成できる。",
+        "CLIのオプション `--replay` を利用することで、特定のシード値と選択履歴を用いた確定的な再実行が可能である。",
+        "LD_PRELOADなどを活用し、JS層だけでなくOSや標準Cライブラリレベルの時刻・乱数を仮想化してプロセス全体を決定論的に制御できる。",
+        "アプリコードに手を加えずに、サーバープロセス間の通信順序や割り込みをシミュレーションする「システムテスト」機能が実装されている。",
+        "探索で見つけた失敗手順は、VitestやJestなどの一般的なテストランナーで動くコードとしてエクスポートし、CIで回帰テストとして運用できる。"
+      ],
+      "signalsUsed": [
+        "testing",
+        "backend",
+        "concurrency_testing",
+        "deterministic_simulation",
+        "developer_productivity"
+      ]
+    },
+    {
+      "articleId": "b4f88b72950c2a54ef83ec481df68d21d7cc74870542b92f9bb51eecbdc4986b",
+      "summary": "本書は、TypeScriptやJSXのトランスパイルを担うOxc transformerの仕組みを解説し、React CompilerのRust実装版がどのように統合されているかを紹介する記事です。enumの最適化や「PURE」注釈の役割など、ツールチェーンがコードをどう効率化するかも具体的に解説しています。",
+      "whyRecommended": "フロントエンドのビルドツール高速化に関心がある層にとって、BabelからOxcへの移行やReact CompilerのRust移植といった最新トレンドを具体的なコード例で把握できるため、技術的な示唆に富んでいます。",
+      "learningPoints": [
+        "Oxcのtransformerは型チェックを行わず、TypeScriptやJSXの構文をJavaScriptへ変換して型情報を削除する役割に特化している。",
+        "Optimize enumsを有効にすると、enum定義が参照時に解決可能な定数であればオブジェクト定義自体が削除され、コンパイル後のコードが軽量化される。",
+        "「/* @__PURE__ */」はMinifierに対し副作用がないことを伝える目印であり、これによって未使用なJSXやenum関数呼び出しを安全に除去可能になる。",
+        "React Compilerはメモ化を自動化するツールであり、OxcはBabelプラグイン版と同等のロジックをRustで直接実行することで、Babelより約10倍速い変換速度を実現している。",
+        "Oxc版React CompilerはJSX変換より前に実行される必要があり、Vite等のプラグイン経由で実験的に導入可能である。"
+      ],
+      "signalsUsed": [
+        "frontend",
+        "performance",
+        "react",
+        "tool_introduction",
+        "deep_technical_explanation",
+        "code_examples",
+        "comparison",
+        "rust_implementation",
+        "experimental_features"
+      ]
     }
   ]
 }
