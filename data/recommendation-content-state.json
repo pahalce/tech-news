@@ -8923,6 +8923,63 @@
         "rust_implementation",
         "experimental_features"
       ]
+    },
+    {
+      "articleId": "b397eb95d102cb6805965a89352bbcf66f697c0cf18fdc62a14823f2492d70c5",
+      "summary": "この記事は、Reactの複雑なフォーム開発で直面した課題を、Reactの枠組みに固執しない発想で解決した事例を紹介しています。DOMを直接参照して動的に入力項目をカウントする方法や、useImperativeHandleを用いて親コンポーネントに操作を公開する手法が解説されています。",
+      "whyRecommended": "Reactの宣言的な記述にこだわりすぎず、パフォーマンスや保守性を優先するために「あえてDOM操作や命令的アプローチを併用する」という現実的な判断基準が示されており、実践的な開発スキル向上に役立つためです。",
+      "learningPoints": [
+        "入力項目の増減が激しい場合、状態管理で数を計算するよりも、DOMのdata属性をクエリセレクタで取得するほうが実装漏れを防げる。",
+        "ReactのuseEffect内でquerySelectorAllを使うことで、レンダリング後のDOMの状態に基づいて項目数を正確に取得できる。",
+        "useImperativeHandleはDOMのfocus以外にも、フォームの送信やリセットといった複雑なロジックを子コンポーネントにカプセル化する手段として有効。",
+        "子コンポーネントに検証や送信ロジックをすべて持たせることで、複数の画面から同じフォーム部品を呼び出す際の重複コードを削減できる。"
+      ],
+      "signalsUsed": [
+        "react",
+        "use_imperative_handle",
+        "dom_manipulation",
+        "reusable_implementation_pattern"
+      ]
+    },
+    {
+      "articleId": "3b2920abea9b1dcffc2045aee363fff522e73e3a951a72e66d0cf75fbb81ac46",
+      "summary": "Next.jsとRailsを組み合わせた構成において、フロントエンドのセッションとバックエンドのJWTで管理されるログイン期限のズレを解消した経験談。単に日数を合わせるだけでなく、セッションの更新挙動の違いを考慮してクライアント側の状態を同期させる手法を解説しています。",
+      "whyRecommended": "複数プラットフォーム間での認証管理という、多くのエンジニアが陥りやすい「見えない期限のズレ」を、実体験ベースで解決策まで提示しているため。フロントエンドとバックエンドが独立した認証基盤を持つシステムの設計判断として非常に参考になります。",
+      "learningPoints": [
+        "NextAuthのセッション期限はCookie更新により延長されるが、RailsのJWT期限は発行時の固定値であるため、設定値を同じにしても有効期限にズレが生じる。",
+        "バックエンド側で定義されたJWTの有効期限（exp）をNextAuthのセッション内トークンに保持させることで、フロントエンドでもバックエンドの期限切れを検知可能にする。",
+        "JWTの期限が切れた際にNextAuthのセッションを意図的にnullにすることで、バックエンドへのリクエストを待たずにフロントエンドのログイン状態を正しく反映できる。",
+        "API側で401エラーを捕捉する処理と、セッション確認のタイミングで期限切れを判断してサインアウトさせる処理は役割が異なるため、両方を実装することでUXが向上する。"
+      ],
+      "signalsUsed": [
+        "nextjs",
+        "auth_js",
+        "jwt_authentication",
+        "tradeoff_analysis",
+        "edge_cases",
+        "real_world_experience",
+        "architecture_decision_support"
+      ]
+    },
+    {
+      "articleId": "57bf64b4242be5fe6c8f850982a10956765c9611c730d592d564c917922f0e24",
+      "summary": "Next.jsとMapLibreを組み合わせ、ボタン一つで世界の街歩き動画にワープできるWebアプリの個人開発事例です。サーバーやデータベースを持たず、GitHub ActionsとJSONファイルを活用して運用費0円で自動更新を実現しています。",
+      "whyRecommended": "個人開発でサーバーレス・データベースレスなアーキテクチャを実現する具体的な手法が網羅されており、コストを抑えたプロダクト開発の知見として非常に実践的だからです。",
+      "learningPoints": [
+        "Vercelの無料プランにおける非公開リポジトリの制限は、GitHub ActionsからDeploy Hookを叩くことで回避できる。",
+        "地図データにMapLibre GL JSとオープンソースのベクタータイルを使用することで、サーバーを持たずに地球儀を描画できる。",
+        "動画情報の管理にはデータベースの代わりにJSONファイルを使用し、GitHub上に保存することで運用コストをゼロに抑えられる。",
+        "YouTube Data APIの1日あたりの検索回数制限を考慮し、検索だけでなく特定のチャンネルの動画一覧を優先して取得することで効率化できる。",
+        "ユーザーの滞在率を高めるため、現地時刻に基づいたレア度判定や天井（30回制限）の実装といったゲーミフィケーション要素を取り入れている。"
+      ],
+      "signalsUsed": [
+        "frontend",
+        "nextjs",
+        "web_development",
+        "personal_development",
+        "zero_cost_infrastructure",
+        "geospatial_visualization"
+      ]
     }
   ]
 }
