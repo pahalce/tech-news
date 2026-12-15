@@ -9036,6 +9036,69 @@
         "deep_technical_explanation",
         "tradeoff_analysis"
       ]
+    },
+    {
+      "articleId": "81a50b5171921d6a5b6f1f1c955c0a0027ee2117e772ff36851c29ddec04f8b8",
+      "summary": "Next.jsのPages Router環境において、ログインチェック時の待機画面を最適化し、表示速度を向上させた4つの手法を解説しています。不要なJSの遅延読み込みから静的化、事前接続まで、実践的なパフォーマンス改善の知見が詰まっています。",
+      "whyRecommended": "Next.jsにおけるレンダリング最適化とパフォーマンス向上のための具体的なテクニックが網羅されており、特にPages Router環境での大規模改修や表示速度の改善を目指すエンジニアにとって非常に有益なケーススタディだからです。",
+      "learningPoints": [
+        "next/dynamicを使用して、全ページで読み込む必要のない機能や外部スクリプトの読み込みを後回しにすることで初期JSサイズを削減できる。",
+        "ログイン確認中にnullを返すのではなく、getLayoutを利用してレイアウトとスケルトンを表示することで、体感待ち時間を改善できる。",
+        "_app.tsxからgetInitialPropsを排除することでAutomatic Static Optimizationを有効化でき、サーバー側レンダリングを回避してHTMLを静的化できる。",
+        "preconnectタグを用いることで、APIやFirebaseなど外部接続先の確立を事前に完了させ、実際のデータ取得時のレイテンシを短縮できる。",
+        "useSyncExternalStoreを活用してメディアクエリ判定を行うことで、サーバーとクライアントのレンダリング結果の不一致によるハイドレーションエラーを回避できる。"
+      ],
+      "signalsUsed": [
+        "nextjs",
+        "performance",
+        "frontend",
+        "pages_router_optimization",
+        "hydration_issue_resolution"
+      ]
+    },
+    {
+      "articleId": "b675b3c6c462ea2657e7e3f74b73a330430dfaa163aecc9e3c073e6c23d24e25",
+      "summary": "この記事は、ReactのuseEffectを経験則ではなく「外部システムとのやり取りパターン」に基づいて適切に使い分けるためのガイドです。効果的な同期処理やイベント処理、およびuseEffectを避けるべきケースを分類して解説しています。",
+      "whyRecommended": "React Hooksの設計思想に基づいた、useEffectの本来の役割を理解できる非常に高品質な技術記事です。アンチパターンと推奨される代替手段が明確で、実務でのコード品質向上に直結します。",
+      "learningPoints": [
+        "useEffectはReactコンポーネントと外部システムを同期させるためのものであり、ライフサイクルに合わせて初期化・破棄や値の反映を行うために使用する。",
+        "特定のイベントに応じた処理は、useEffectを使わずイベントハンドラ内に直接記述すべきである。",
+        "外部システムの状態をReactに取り込む場合は、useEffectよりもuseSyncExternalStoreを使用する方が整合性を保ちやすく推奨される。",
+        "データフェッチのような複雑な非同期処理は、自前でuseEffectを書くよりもTanStack Query等の専用ライブラリに任せるのが最適である。",
+        "useEffectEventフックは、イベント発生時に最新のpropsやstateを参照しつつ、イベントハンドラの再登録を避けるために利用できる。"
+      ],
+      "signalsUsed": [
+        "react",
+        "react_hooks",
+        "architecture_explanation",
+        "reusable_implementation_pattern",
+        "deep_technical_explanation"
+      ]
+    },
+    {
+      "articleId": "dad430b65a9824074155f0ffa4230b6a7614a0aa45f9ffc65a811e4714528e43",
+      "summary": "決済プラットフォームにおけるWebhook実装で頻発する署名検証の失敗や、不適切なサブスクリプション管理の対策をまとめた解説記事です。SDKを活用しつつ、raw bodyを適切に扱うためのNext.jsやExpressでの実装パターンを具体的に示しています。",
+      "whyRecommended": "決済系APIの実装で陥りやすい、セキュリティと業務継続性に直結するトラブルを網羅しています。Next.js App Routerでの実装例があるため、現代的なWeb開発プロジェクトに即座に活用可能です。",
+      "learningPoints": [
+        "署名検証を行う際は、パース済みのJSONではなく、受信したraw body（バイト列）をそのまま検証関数に渡す必要がある。",
+        "localtunnelなどのツールを使用すると署名ヘッダが消失することがあるため、開発環境ではngrok等のヘッダを保持できるツールを選択する。",
+        "サブスクリプションの更新失敗（past_due）時に即座にサービスを停止せず、リカバリー期間を設けてユーザーの継続を促すのが安全な実装である。",
+        "Webhookの処理は冪等性を確保し、署名検証後に2xxレスポンスを素早く返した上で、重い外部処理は非同期キューに回す。",
+        "本番環境とテスト環境でWebhookのURLや鍵を明確に分離し、二重登録を避けて管理する必要がある。"
+      ],
+      "signalsUsed": [
+        "backend",
+        "web_development",
+        "nextjs",
+        "security",
+        "implementation_guide",
+        "edge_cases",
+        "code_examples",
+        "actionable_steps",
+        "webhook_implementation",
+        "payment_processing",
+        "idempotency_patterns"
+      ]
     }
   ]
 }
