@@ -9099,6 +9099,63 @@
         "payment_processing",
         "idempotency_patterns"
       ]
+    },
+    {
+      "articleId": "6eb1aa0c56d32304f464806cb4b5742aa7e6ab59e154869df776b9aabf6a9ba7",
+      "summary": "Next.jsのReact Server Components (RSC)をjsdom上でテスト可能にするツール「rsc-testkit」の紹介記事です。PlaywrightによるE2EテストからVitestを用いたユニットテストへ移行することで、テスト実行速度の劇的な向上と安定化を実現した事例が解説されています。",
+      "whyRecommended": "Next.jsにおけるテスト環境の構築と高速化という、多くの現場で課題となるテーマに対し、深い技術的洞察に基づいた実用的な解決策を提供しているため。特にRSCの複雑な動作をシミュレートする仕組みは非常に参考になります。",
+      "learningPoints": [
+        "サーバーコンポーネントとクライアントコンポーネントを同一のjsdom環境で扱うために、ViteのModuleRunnerを二重化し、Reactのパッケージ解決パスを分離する手法が有効である。",
+        "Next.jsのcookies()やheaders()をテストで扱う際は、AsyncLocalStorageを用いたNext.js内部のrequestStoreを模倣することで、本番と同様の挙動を再現できる。",
+        "PlaywrightによるE2Eテストのうち、ブラウザの描画やハードウェア依存がないロジック（Server Actionsや状態更新の確認など）をVitestへ移行することで、テスト実行時間が約10分の1に短縮されるケースがある。",
+        "rsc-testkitはコンポーネント単位の描画検証には優れるが、SSRの組み立てやHTTPレベルのリクエスト、レイアウトとページの結合結果についてはPlaywrightでの検証を併用する必要がある。"
+      ],
+      "signalsUsed": [
+        "nextjs",
+        "react",
+        "testing",
+        "performance",
+        "rsc_testkit",
+        "vitest",
+        "playwright"
+      ]
+    },
+    {
+      "articleId": "c4e388a2bb066afe5a06520e1f6285d18cc41192d66720035bb47dea6d65d94b",
+      "summary": "複数の決済手段が混在して複雑化したフロントエンドの注文フローを、CheckoutAdapterパターンを用いて抽象化した事例です。機能フラグを活用した段階的な移行戦略により、本番障害を発生させずに安全なリファクタリングを実現しています。",
+      "whyRecommended": "決済のようなクリティカルな機能を安全にリファクタリングする際、設計だけでなくリリース戦略まで含めた具体的な実装パターンが示されているため、実務で非常に参考になります。",
+      "learningPoints": [
+        "決済手段ごとの処理をCheckoutAdapterに閉じ込め、共通の型CheckoutResultで結果を定義することで、呼び出し側のコンポーネントから分岐を排除できる。",
+        "アダプターパターンを適用することで、決済ロジック単位でのユニットテストが可能になり、コードの保守性が向上する。",
+        "Feature Flagを使用して「未移行・移行中・移行済」の3状態を管理することで、決済手段ごとに安全かつ段階的な切り替えが可能になる。",
+        "Adapterの登録状況をチェックし、存在しない場合は旧経路を通すという実装にすることで、機能開発を止めずに部分的なリファクタリングを並行できる。",
+        "リダイレクト型やモーダル型など異なる決済フローを共通のインターフェースでラップすることで、新しい決済手段の追加がアダプターの新規作成のみで完結する。"
+      ],
+      "signalsUsed": [
+        "frontend",
+        "react",
+        "refactoring",
+        "feature_flag_strategy",
+        "payment_gateway"
+      ]
+    },
+    {
+      "articleId": "dde913a70f2bac54f1d62e4d5614a761810010d59b5a3da6eaaa69ff87ae6b77",
+      "summary": "JWTを用いた認証システムにおいて、ログアウト処理時にトークンを強制失効させる具体的な実装方法と、iss/audの導入・CORS設定の整理における段階的な移行手順を解説しています。既存のユーザー体験を損なわず、安全性を向上させるための技術的な意思決定プロセスがまとめられています。",
+      "whyRecommended": "JWTの「ログアウトできない問題」に対し、DBに世代管理用カラムを追加するというシンプルかつ実用的なアプローチが提示されており、認証周りの改善を検討している中級エンジニアにとって非常に再現性が高いため。",
+      "learningPoints": [
+        "ユーザーごとにtoken_versionカラムをDBへ追加し、JWT内のverと比較することで、ログアウト時に一括でトークンを無効化できる。",
+        "JWTの検証でissやaudを後から必須化する場合、古いトークンの期限が切れるまでの期間は「あれば検証する」状態を挟むことで互換性を維持できる。",
+        "CORSのcredentials設定を無効化する際は、古いフロントエンドの実装が残っているとエラーになるため、先にフロント側からcredentials: includeを外す必要がある。",
+        "明示的なAuthorizationヘッダーを使用している場合、Cookieに依存しないためcredentials設定を外しても認証は継続できる。"
+      ],
+      "signalsUsed": [
+        "backend",
+        "web_development",
+        "security",
+        "token_revocation",
+        "stateful_migration_strategy"
+      ]
     }
   ]
 }
