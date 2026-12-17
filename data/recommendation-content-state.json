@@ -9156,6 +9156,62 @@
         "token_revocation",
         "stateful_migration_strategy"
       ]
+    },
+    {
+      "articleId": "ea6854cc375131d85d4b90d3e2cc965f55b0a46aeb1aedd0c8a5daeeeddf638a",
+      "summary": "PrismaのupsertをMySQLで実行すると、内部的に「SELECTしてなければINSERTする」という処理が行われるため、同時実行時に競合が発生してP2002エラーになる場合があります。本記事では、この問題を再現し、エラーが発生した際の適切なハンドリング方法や対策を解説しています。",
+      "whyRecommended": "PrismaとMySQLを併用する際に避けて通れない「upsert時の競合問題」という実用的なトピックに対し、再現コードと検証結果に基づいた具体的な解決策が提示されており、信頼性が非常に高いためです。",
+      "learningPoints": [
+        "PrismaはPostgreSQLやSQLiteなどと異なり、MySQLではupsertをSELECTとINSERTの2段階のクエリで実行するため、不可分な操作にならず競合が発生しうる。",
+        "P2002エラーをキャッチし、既に目的のレコードが存在していると判断できる状況であれば、エラーを握りつぶすか、再試行する処理を共通関数に実装する。",
+        "削除直後のレコードと同一のキーで同時アクセスを行うと、意図しないデッドロック（P2034）が発生する場合があるため、再現テスト時には注意が必要である。",
+        "アプリ側のプログラムで重複チェックを完結させようとせず、データベースの一意制約に最終判断を委ねる設計にすることで、より確実な競合対策ができる。"
+      ],
+      "signalsUsed": [
+        "prisma_orm",
+        "mysql",
+        "race_condition",
+        "real_world_experience",
+        "code_examples",
+        "measured_results"
+      ]
+    },
+    {
+      "articleId": "3b910cd414ccc8825aa9b7c4382dd926c974a99356c0718afad550061d21055c",
+      "summary": "主要SaaSのAPIにおいて、OpenAPI仕様上のバージョン番号が変更されないまま、破壊的変更が頻繁に行われている実態をレポートしています。実測データに基づき、なぜバージョン管理だけでは防げないのか、どのように対策すべきかを解説しています。",
+      "whyRecommended": "APIクライアントや自動生成SDKを利用する開発者にとって、無告知の破壊的変更は重大なリスクです。本書は実運用に基づいた具体的な検知事例が多く、APIライフサイクル管理の重要性を再認識できるため推奨します。",
+      "learningPoints": [
+        "主要SaaSのAPI仕様において、info.versionが固定されたまま破壊的な操作の削除やパラメータの廃止が行われている。",
+        "Cloudflare APIでは、1週間で6回の更新により計23件の破壊的変更が観測された。",
+        "Enumの選択肢削減は、型生成やスキーマバリデーションを使用している環境で予期せぬエラーを引き起こす原因となる。",
+        "バージョン番号の監視に頼らず、JSONやYAMLのASTレベルでの構造差分を継続監視することが対策として有効である。"
+      ],
+      "signalsUsed": [
+        "api_lifecycle_management",
+        "openapi_specification",
+        "automated_monitoring",
+        "measured_results",
+        "real_world_experience",
+        "operationally_applicable"
+      ]
+    },
+    {
+      "articleId": "89d8f9d23e8cf7d6ca636a9e727202219a3442cbc53c7fea573ebfae41b8a929",
+      "summary": "Next.jsの「.env.local」は開発環境専用ではなく、本番環境でも読み込まれ既存設定を上書きする性質があります。本記事では、この誤解による事故を防ぐための環境変数の適切な管理運用と、不足を検知するテストの導入事例を紹介しています。",
+      "whyRecommended": "Next.jsの開発現場で陥りやすい環境変数の優先順位に起因するミスを、実体験に基づき具体的な解決策とともに解説しており、技術的な信頼性が高いためです。",
+      "learningPoints": [
+        ".env.localは「ローカル開発用」ではなく「その環境での個別上書き用」であり、NODE_ENVがtest以外のあらゆる環境で読み込まれる。",
+        "環境変数の優先順位は、process.env > .env.*.local > .env.local > .env.* > .envの順で決まる。",
+        "環境変数ファイルの上書きはファイル単位ではなくキー単位で行われるため、一部のキーだけが本番設定を引き継ぐ事故が発生しうる。",
+        "CIでコード内に参照されている環境変数が、定義ファイル（.env.production等）に過不足なく存在するかをテストで検証すると安全である。",
+        "ビルド時に焼き込まれるNEXT_PUBLIC_*系変数は、秘密情報を含んではならないためリポジトリ管理を推奨する。"
+      ],
+      "signalsUsed": [
+        "nextjs",
+        "environment_variable_security",
+        "nextjs_env_priority",
+        "ci_automation"
+      ]
     }
   ]
 }
