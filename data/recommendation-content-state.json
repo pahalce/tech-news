@@ -9332,6 +9332,62 @@
         "static_site_generation",
         "production_case_study"
       ]
+    },
+    {
+      "articleId": "dee6f91fa81078f015c674037579863c9d9f296b76132f6b5409498b48cafbab",
+      "summary": "大規模なJSONファイルを扱う際のブラウザのフリーズを防ぐためのフロントエンド設計パターンを解説しています。Web Workerの活用、表示用とデータ用のデータ分離、およびゼロ通信の可視化という3つの技術的アプローチが紹介されています。",
+      "whyRecommended": "フロントエンドパフォーマンスのボトルネックを単なるパース処理ではなく「DOM描画」と見抜き、実用的な最適化手法を提示しているため。ブラウザ内完結型ツールを開発する際の具体的なベストプラクティスが凝縮されています。",
+      "learningPoints": [
+        "Web Workerへの処理移行は、メッセージ通信のオーバーヘッドを考慮して一定サイズ以上のデータに対してのみ行うハイブリッド構成が効率的です。",
+        "Workerへ並列処理を依頼する際は、リクエストIDによる古いジョブの破棄を実装することで、連続操作時の競合や画面の誤更新を防げます。",
+        "800万文字などの巨大JSONをそのまま表示するとブラウザが固まるため、画面表示用には25万文字程度の制限を設け、データとは別変数として管理するのが最適です。",
+        "ユーザーのプライバシー懸念を払拭するため、PerformanceObserverを使用してリアルタイムの通信回数をUIに表示し、サーバー通信がゼロであることを証明できます。",
+        "JSONツリービューを実装する際は、初回レンダリングで全データをノード化せず、クリックした箇所のみ遅延マウント（Lazy Mount）させる必要があります。"
+      ],
+      "signalsUsed": [
+        "browser_performance_optimization",
+        "json_processing",
+        "web_workers",
+        "client_side_security"
+      ]
+    },
+    {
+      "articleId": "8deb35d78088aa695e6c104c8029e5154f1909f2fb20dcc2cb0d442416c6353d",
+      "summary": "日替わりブラウザゲームにおいて、フロントエンドとバックエンド間で乱数を完全に同期させるための決定論的PRNGの実装手法と、SSG環境におけるハイドレーション時の表示のチラつきを防ぐテクニックを解説しています。実用的なゲームロジックの共有方法や、初回描画を最適化するためのインラインパッチ処理について具体的なコードと共に紹介されています。",
+      "whyRecommended": "ReactとCloudflare Workersを用いたフルスタックな日替わりゲーム開発における、具体的かつ再現性の高い技術的な課題解決策がまとめられているため、ブラウザゲーム開発やSSGの最適化に関心がある層にとって非常に有益です。",
+      "learningPoints": [
+        "JavaScript標準のMath.random()の代わりに、FNV-1aハッシュとMulberry32を組み合わせた25行の関数を使用することで、クライアントとサーバー間で完全に一致する乱数列を生成できます。",
+        "乱数シードにバージョン付きのプレフィックスを含めることで、ゲームロジックや出題形式を将来変更した際も、既存の日替わり結果に悪影響を与えずに保守が可能になります。",
+        "SSGで生成されたHTMLに、初回ペイント直前に実行される同期的なインラインIIFEを仕込むことで、Reactのハイドレーションを待たずに現在の状態とDOMを一致させ、表示のチラつきを完全に排除できます。",
+        "Reactのハイドレーション警告を防ぐには、インラインパッチでDOMを修正した直後に、ページ内のデータ保持用JSON要素も同じオブジェクトで上書きし、初期PropsとDOMの状態を同期させる必要があります。"
+      ],
+      "signalsUsed": [
+        "prng_implementation",
+        "ssg_hydration_optimization",
+        "cloudflare_workers",
+        "reusable_implementation_pattern"
+      ]
+    },
+    {
+      "articleId": "c7eba32d5cab5284f1eaca473125c34bc444e961cb12e5d47fca1e70301f6995",
+      "summary": "GASプロジェクトを機能ごとに分割しつつ、フロントエンドをひとつのSPAに統合するアーキテクチャを紹介しています。@gasboost/bridgeのBridgeTransportを活用することで、Gateway用のGASを挟まずに各バックエンドへ直接RPCを呼び出す手法を解説します。",
+      "whyRecommended": "GAS特有の実行制限や複雑なプロジェクト管理に対し、型安全かつモダンな手法でスケーラブルな構成を実現する実践的な内容であるため。設計の判断基準が明確で、実務への適用性が高いため。",
+      "learningPoints": [
+        "BridgeTransportを使用すると、フロントエンドとバックエンドの間に仲介用のGAS Gatewayを挟むことなく、iframeとpostMessageを用いて複数のGASバックエンドへ直接RPCを送信できる。",
+        "BridgeTransportは、READY通信時に送信元とoriginを検証し、生成したiframeのcontentWindowをRPCの送信先として動的に追跡することでセキュアな通信を確立する。",
+        "同一ユーザーに対するGASの実行時間や同時実行数の上限はプロジェクトを分割しても変わらないため、あくまでアーキテクチャの整理として利用する。",
+        "フロントエンドからのRPC呼び出し（BridgeTransport）と、バックエンド同士の連携（MicroServiceClient）を切り分けて設計することで、不要な通信オーバーヘッドを回避できる。",
+        "セキュリティ確保のため、Bridge通信のtargetOriginは適切に指定し、RPC実行時には別途バックエンド側で認証・認可のMiddlewareを実装する必要がある。"
+      ],
+      "signalsUsed": [
+        "google_apps_script",
+        "gasboost_library",
+        "rpc",
+        "spa",
+        "typescript",
+        "backend",
+        "web_development"
+      ]
     }
   ]
 }
