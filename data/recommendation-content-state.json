@@ -9499,6 +9499,63 @@
         "deep_technical_explanation",
         "code_examples"
       ]
+    },
+    {
+      "articleId": "6210c00955ee5d1fd012e01c28bb7ecd102edaeff103848c73561d9556c53e04",
+      "summary": "Next.js App Routerにおいて、数千件規模のリストを初期10件のみ表示する実装でも、Client Componentに全件を渡すとHTMLとRSC Flightペイロードが大幅に肥大化します。この記事では、SSRで初期データのみ渡し、残りをAPI経由で取得する設計に変更することで、HTMLサイズを99%以上削減した実務事例を解説しています。",
+      "whyRecommended": "Next.jsにおけるレンダリングパフォーマンスの落とし穴を、実測データを用いて論理的に解説しているためです。小規模なデータでは問題にならない実装が、なぜ大規模データで致命的なボトルネックになるのか、そのメカニズムが明確に言語化されています。",
+      "learningPoints": [
+        "Client Componentのpropsに大規模な配列を渡すと、JSX側で.slice()してもRSC Flightペイロード（JSONデータ）は全件分シリアライズされるため通信量は減らない。",
+        "初期表示とSEOを担保しつつ通信量を抑えるには、SSRでは初期10件と検索用の集計サマリーのみを渡し、絞り込みや追加読み込みはAPIから取得する構成が最適である。",
+        "文字入力による検索の実装では、AbortControllerで古いリクエストを中断し、入力デバウンスを併用することで通信のレースコンディションを防ぐ必要がある。",
+        "SQLiteなどのORM操作において、3,000件規模のIDリストをinArrayで渡すとバインド変数の上限に達するリスクがあるため、INNER JOINを利用したクエリに切り替えるべきである。"
+      ],
+      "signalsUsed": [
+        "nextjs",
+        "performance",
+        "rsc_flight_payload",
+        "production_case_study",
+        "measured_results",
+        "deep_technical_explanation"
+      ]
+    },
+    {
+      "articleId": "31f40a6223e076158170b62359a6530ddff53ae9700f5b8f5d623a9fa8c10ddc",
+      "summary": "Bulletproof ReactとFeature-Sliced Design（FSD）におけるfeaturesの粒度やディレクトリ構造の違いを比較・解説した記事です。Next.js環境を具体例として、各設計思想の採用基準や実務でのトレードオフを整理しています。",
+      "whyRecommended": "フロントエンドのディレクトリ構成に悩む際、両手法の「何が共通で何が違うのか」が明確かつ論理的に説明されており、実プロジェクトへの導入判断材料として非常に質が高いため。",
+      "learningPoints": [
+        "Bulletproof Reactはfeaturesをドメインやリソース（名詞）単位で捉えるが、FSDはユーザー操作（動詞）単位で細かく分割する傾向がある。",
+        "Bulletproof Reactはビルド性能の観点からBarrel file（index.ts）を非推奨とするが、FSDは外部公開APIとしてindex.tsの利用を重視する。",
+        "Pages Router環境では、ルーティングと実装を分離するためにpagesディレクトリは薄いre-exportのみに留め、ロジックは別の階層に配置するのが共通の定石である。",
+        "どちらの構成を採用する場合も、手動のルール運用ではなくESLint等のLinterを使用してディレクトリ間の依存関係や境界を強制的に守ることが推奨される。",
+        "小規模から中規模のプロジェクトにはBulletproof Reactの3階層構成が学習コストが低く適しており、大規模化やAPIの複雑化に応じてFSDの階層導入を検討するのが現実的である。"
+      ],
+      "signalsUsed": [
+        "bulletproof_react",
+        "feature_sliced_design",
+        "project_structure",
+        "architecture_explanation",
+        "comparison",
+        "architecture_decision_support"
+      ]
+    },
+    {
+      "articleId": "a76a4f172000f07a69ef5992a2461518f7171f189a8c971a070472a5759956e5",
+      "summary": "LighthouseやPageSpeed Insightsのパフォーマンススコアが、なぜ改善の指針として不十分なのかを技術的観点から解説しています。スコアの算出プロセスで情報が欠落する仕組みと、現場で本当に見るべき分析手法を提示しています。",
+      "whyRecommended": "フロントエンドパフォーマンスの最適化において、ツールが出す指標を鵜呑みにせず、根本原因を特定するための実践的な分析手法が学べるため、中級以上のフロントエンドエンジニアに最適です。",
+      "learningPoints": [
+        "Lighthouseのパフォーマンススコアは5つの指標の加重平均であるため、どの指標が悪化しているかの詳細がスコアからは判断できない。",
+        "指標の点数はある一定の閾値で0点に固定されるため、極端に遅いページを改善してもスコア上の数値が変化しないという問題がある。",
+        "現在のWebパフォーマンスにおけるボトルネックの多くはデータの軽量化ではなく、JavaScriptの実行時間や第三者コードの処理にある。",
+        "パフォーマンス改善を行う際はスコアを目標にするのではなく、開発者ツールのPerformanceタイムラインでメインスレッドの動きを詳細に調査する必要がある。"
+      ],
+      "signalsUsed": [
+        "performance",
+        "frontend",
+        "lighthouse_analysis",
+        "web_vitals",
+        "javascript_optimization"
+      ]
     }
   ]
 }
