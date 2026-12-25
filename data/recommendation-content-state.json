@@ -9556,6 +9556,69 @@
         "web_vitals",
         "javascript_optimization"
       ]
+    },
+    {
+      "articleId": "a8f66f610579488fd38ba9fe55c4dc95a41ee29fa219cb0a277a726b158cc8a1",
+      "summary": "画像生成のような時間のかかる処理をHTTPリクエスト内で同期的に待つことの弊害と、その解決策を解説した記事です。受理と実行の分離、状態管理、冪等性の確保、および効率的なポーリングの実装方法を具体的な設計メモとしてまとめています。",
+      "whyRecommended": "バックエンド開発において、外部APIのタイムアウトや二重実行といった難易度の高い非同期タスク管理のベストプラクティスが体系的にまとめられています。実運用に基づいたアーキテクチャ設計の知見として非常に価値が高いためです。",
+      "learningPoints": [
+        "HTTPリクエスト内で完了まで待たず、202 Acceptedとtask_idを即時返却して受理と実行を分離する。",
+        "タスクの状態遷移をコードで厳格に管理し、完了済みのタスクが後続の遅延レスポンスによって上書きされないようにする。",
+        "タスクの取得はSELECT後のUPDATEではなく、条件付きUPDATE（影響行数による判定）を用いて複数のWorker間での競合を防ぐ。",
+        "冪等性はクライアント生成のキーをDBの一意制約で受け止めることで担保し、リトライによる二重生成を防止する。",
+        "ポーリングは固定間隔ではなく間隔を指数関数的に伸ばし、ジッターを加えることでサーバー負荷を軽減する。"
+      ],
+      "signalsUsed": [
+        "architecture_explanation",
+        "implementation_guide",
+        "deep_technical_explanation",
+        "tradeoff_analysis",
+        "code_examples",
+        "reusable_implementation_pattern",
+        "state_machine_design",
+        "idempotency_design",
+        "async_task_queue"
+      ]
+    },
+    {
+      "articleId": "a5ce5ac9f9f9a3aed47eb77293d1238996a3a6570fd7e59dd3be86890c5cbc3b",
+      "summary": "MIXIが提供するモンスターストライクのデータベースを、AWS DMSを活用してオンプレミスからAuroraへ移行した際の知見をまとめた記事です。4回にわたる移行計画と、発生した様々なトラブルへの対処方法が詳細に記述されています。",
+      "whyRecommended": "大規模サービスのデータベース移行における、現実的な制約とトラブル対応（デッドロック、タイムアウト、Validationエラー等）が非常に詳細かつ誠実に記録されており、高難易度なマイグレーションを計画するエンジニアにとって貴重なケーススタディとなるため。",
+      "learningPoints": [
+        "AWS DMSの「ValidationQueryWaitTimeout」が発生した際、テーブル単位でバリデーションをリロードし続ける戦略が有効です。",
+        "オンプレミスとAurora間の分離レベルの違いによるデッドロックを防ぐため、移行後に分離レベルをオンプレミス環境と合わせる設定が必要です。",
+        "DMSはDROP TABLEコマンドを伝達しないため、移行メンテナンス期間中のスキーマ変更には手動での対応が不可欠です。",
+        "DMSでAUTO_INCREMENT属性を扱う場合、SQL_MODEにNO_AUTO_VALUE_ON_ZEROを設定しないと採番がズレるリスクがあります。",
+        "移行作業の信頼性を高めるために、マーカーレコードを挿入してデータの完全な転送を確認する手法が実用的です。"
+      ],
+      "signalsUsed": [
+        "aws_dms",
+        "aurora",
+        "migration",
+        "deep_technical_explanation",
+        "production_case_study",
+        "edge_cases"
+      ]
+    },
+    {
+      "articleId": "54b8d1b481cc2eff6f12f84bfd84ab92c8c1a9c23d73009956fccdac52d89926",
+      "summary": "ブラウザの仕様変更により失敗した import() の再試行が可能になりましたが、Viteを利用するSafari 27.3環境では先読み機能が原因で再試行が機能しない問題があります。本記事では、WebKitの不具合を回避するためのVite設定、適切なリトライ処理の実装、および404エラーのキャッシュ対策を解説します。",
+      "whyRecommended": "フロントエンドにおけるモジュール読み込みエラーの挙動というニッチかつ実務的な課題に対し、ブラウザ・Vite双方の側面から原因を解明し、具体的なワークアラウンドを提示しているためです。",
+      "learningPoints": [
+        "Safari 27.3では、モジュールの先読み（modulepreload）が失敗するとメモリ上にその失敗が残り、ページを再読み込みしてもリトライが成功しません。",
+        "Viteのvite.config.jsでbuild.modulePreload.resolveDependenciesを設定することで、import()によるJSの先読みを無効化し、Safariでの不具合を回避できます。",
+        "サーバー側の404エラーレスポンスにCache-Controlを設定すると、ブラウザがエラーをキャッシュしてしまい、サーバー側を修正してもリトライが失敗し続けます。",
+        "import()の読み込みエラー発生時に自動で再読み込み処理を走らせると、ブラウザによっては無限ループを引き起こす可能性があるため、ボタンによるユーザー操作や回数制限を設けるのが安全です。",
+        "Vite 8.4以降はCSSの読み込み失敗にも対応しており、読み込み直しの成功率とエラーハンドリングが向上しています。"
+      ],
+      "signalsUsed": [
+        "frontend",
+        "nextjs",
+        "vite_configuration",
+        "safari_webkit_bugs",
+        "http_caching_strategy",
+        "dynamic_import_retry_pattern"
+      ]
     }
   ]
 }
