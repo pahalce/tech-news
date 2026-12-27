@@ -9679,6 +9679,63 @@
         "fraud_detection",
         "audit_traceability"
       ]
+    },
+    {
+      "articleId": "19eecd37dd34d66a1375d5d56a29b197e7e2c0b234141c5c6f0479ac96ce4087",
+      "summary": "TypeScriptのみでCanvas 2Dの弾性メッシュ変形と画像エンコードを行うWebアプリの実装解説記事です。外部依存なしでGIF89aや透過APNGを生成する手法と、メッシュ変形の破綻を防ぐ数学的なアプローチが紹介されています。",
+      "whyRecommended": "ブラウザベースの高度な画像処理とバイナリ操作の実装事例として非常に質が高く、フロントエンドエンジニアがCanvasや物理演算を応用する際の貴重な知見が含まれているため。",
+      "learningPoints": [
+        "Canvas 2Dの弾性変形でメッシュの裏返りを防ぐには、変位クランプにtanh関数を用い、最大変位を影響半径の約0.62倍に制限することが有効である。",
+        "描画時に発生する三角形グリッド間の隙間は、クリップ領域を0.35px外側に膨張させることで解決できる。",
+        "フレームレートの変化に左右されないアニメーションを実現するには、オイラー法ではなくSemi-implicit (Symplectic) Euler法を使用して位置と速度を更新する。",
+        "GIF生成におけるLZW圧縮テーブルは、12-bit制限に達した際に明示的なClear Codeを挿入することで、古いデコーダでも再生可能なストリームを維持できる。",
+        "APNGのデータチャンクは、ブラウザ標準のCompressionStream('deflate')と自前のバイナリ構築を組み合わせることで、軽量かつ透過情報を保持したまま生成できる。"
+      ],
+      "signalsUsed": [
+        "typescript",
+        "canvas",
+        "math_physics_application",
+        "binary_data_processing",
+        "performance"
+      ]
+    },
+    {
+      "articleId": "61774931ce928f8083581c012419148b0a7584158d54792c53111b5bbc00d1c7",
+      "summary": "WordPressが標準で備えるコンテンツフィルタがインラインJavaScriptを予期せず破壊する問題とその対策について解説しています。著者自作のNode.jsによる機械的チェック手法を導入し、公開前にエラーを自動検知する運用の重要性を説いています。",
+      "whyRecommended": "WordPress環境特有の「管理画面では正常に見えるが、rendered HTMLで動かなくなる」という難解なデバッグを、機械的な検証パイプラインで解決する実践的アプローチが非常に参考になります。",
+      "learningPoints": [
+        "WordPressのwptexturizeフィルタは、scriptタグ内の&&をHTML実体参照に変換し、構文エラーを引き起こす可能性がある。",
+        "wp_encode_emojiフィルタはJS文字列リテラル内の絵文字を数値文字参照へ置換し、画面上で文字化けさせる。",
+        "JS内でinnerHTMLを使ってDOMを構築すると、wpautopが空行やブロック要素を誤認してHTML構造を破壊することがある。",
+        "WordPress REST APIのcontent.renderedを取得し、Node.jsでnew Function()を実行して構文チェックを行うことで、サイレント破損を確実に検知できる。",
+        "Windowsのパスに含まれる単一のバックスラッシュは、JSの制御文字（\\bや\\tなど）として誤解釈されやすいため注意が必要である。"
+      ],
+      "signalsUsed": [
+        "wordpress_specific_pitfalls",
+        "automated_quality_assurance",
+        "deep_technical_explanation",
+        "real_world_experience",
+        "actionable_steps"
+      ]
+    },
+    {
+      "articleId": "0bf742fd20c44fcca4eaa9902f32b396262fc4353d0d1721b5e8e24959f37f2d",
+      "summary": "通信や処理の待ち時間による体感遅延を抑えるための「遅延隠蔽」の実装手法を解説した記事です。ゲームの同期処理やペン入力の描画補正、プログレスバーの演出といった具体例を挙げています。",
+      "whyRecommended": "フロントエンド開発においてUXを大きく左右する「待ち時間の最適化」を、理論だけでなくコードレベルの実装として学べるため。特にServer Reconciliationや描画の補正アルゴリズムといった実用的なパターンが網羅されています。",
+      "learningPoints": [
+        "Client-side Predictionで入力を即時反映しつつ、サーバーからの応答を待ってServer Reconciliationで状態を再計算・補正することで整合性を保てる。",
+        "サーバーからの確定情報と現在の描画位置のずれは、指数関数などを用いた滑らかなオフセット補正を行うことで、ガクつきのないUXを実現できる。",
+        "ペン入力の予測描画において、Pointer EventsのgetPredictedEventsを活用しつつ、手ブレ補正と予測を組み合わせることで遅延と追従性のバランスを調整できる。",
+        "プログレスバーは実際の進捗に関わらず、双曲線や指数関数を用いて段階的に進ませることで、待ち時間を退屈させない演出が可能になる。",
+        "補正処理において、表示上の演出（補正時間）とサーバー側の状態確定は切り離し、情報の更新を遅らせない設計が重要である。"
+      ],
+      "signalsUsed": [
+        "latency_hiding",
+        "reusable_implementation_pattern",
+        "deep_technical_explanation",
+        "code_examples",
+        "ui_ux_patterns"
+      ]
     }
   ]
 }
