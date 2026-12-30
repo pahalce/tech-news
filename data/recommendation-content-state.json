@@ -9736,6 +9736,62 @@
         "code_examples",
         "ui_ux_patterns"
       ]
+    },
+    {
+      "articleId": "2091cf90a57dc2c946cba742381e3ee25f90e4a4b18f7aef967bb2be4890f1e1",
+      "summary": "ページをまたぐView Transitionsの実装において、特にCSSを非同期で読み込んでいるサイトで陥りやすい落とし穴と、その解決策を解説しています。ブラウザごとの描画タイミングの差異を考慮し、HTMLへの直接記述や描画待機処理を行うことで、より安定したトランジションを実現する方法を網羅しています。",
+      "whyRecommended": "主要ブラウザで実装可能になったView Transitionsの実践的なノウハウが詰まっており、特に「なぜか動かない」といったエッジケースの解消法が具体的です。パフォーマンス最適化とUX向上を両立させたいエンジニアにとって、非常に有益な知見が得られます。",
+      "learningPoints": [
+        "CSSを後から読み込むサイトでは、@view-transitionルールを外部ファイルではなくHTMLのstyleタグ内に直接記述しないと、初回描画時にブラウザがルールを認識できず動作しないことがある。",
+        "ページをまたぐView Transitionsで画像をつなげる際、画像が画面外にあると不自然な挙動になるため、JavaScriptのpageswapやpagerevealイベントを利用して画面外の画像からview-transition-nameを動的に外す制御が有効である。",
+        "リンク要素の描画タイミングを制御するために、link rel=\"expect\" blocking=\"render\" を指定することで、特定の要素が読み込まれるまで初回描画を待機させ、トランジションの開始を安定させることができる。",
+        "JavaScriptのanimation-delayやcubic-bezierを活用して、描画停止が起きやすい環境でもトランジションの動きが視覚的に認識しやすくなるようタイミングを調整できる。",
+        "view-transition-nameが同じ画像が1ページ内に複数存在するとトランジション自体が機能しなくなるため、アイキャッチ画像など限定的な要素にのみ名前を付与する必要がある。"
+      ],
+      "signalsUsed": [
+        "css_view_transitions",
+        "browser_compatibility",
+        "frontend",
+        "performance"
+      ]
+    },
+    {
+      "articleId": "30920b7f2255f09753681a0f57c6d6af73204822478145510fd488f643a81957",
+      "summary": "Next.jsのproxy.ts機能をCloudflare環境へ移行した際の動作差異を、Upwind、vinext、OpenNextの3つの手法を用いて検証した技術記事です。37通りのテストパターンを通じ、各手法におけるmatcherの挙動やヘッダー処理の微妙な差異を明らかにしています。",
+      "whyRecommended": "CloudflareでのNext.js実装における具体的な互換性リスクを網羅的に検証しており、構成選定の意思決定を支援する非常に実用的な資料であるため。",
+      "learningPoints": [
+        "OpenNextはmatcherのhasやmissing条件を無視してproxy.tsを実行してしまうため、条件分岐はproxy.ts内部で行う必要がある。",
+        "vinextではクエリパラメータに同名のキーが複数存在する場合、最初の値のみが認識される。",
+        "proxy.ts内でのヘッダー書き換えは、同じ処理内でもheaders()には反映されないため、request.headersを直接参照すべきである。",
+        "クエリパラメータの取得にはget()ではなくgetAll()を使用することで、すべての値を網羅的に確認できる。",
+        "Next.jsのNextResponse.next({ request: { headers } })を明示的に使用しない限り、書き換えたヘッダーはページ側に正しく伝わらない。"
+      ],
+      "signalsUsed": [
+        "comparative_evaluation",
+        "measured_results",
+        "edge_cases",
+        "architecture_decision_support",
+        "actionable_steps"
+      ]
+    },
+    {
+      "articleId": "c70b348f46c0bd0266c2bca971a9903fcc73b968903566deb95b3f23d8e0942b",
+      "summary": "業務システム開発における、フォーム保存処理や画像アップロード、日本語の並び替えなど、見落としがちなエッジケースの対策を解説した記事です。実務的な制約を考慮した、堅牢なUI設計と実装の知見がまとめられています。",
+      "whyRecommended": "エンタープライズ向けの堅牢なフォーム設計は多くの開発者が悩むポイントであり、実際のプロジェクト経験に基づいた具体的かつ泥臭い注意点が豊富に含まれているためです。",
+      "learningPoints": [
+        "保存処理を実行する際は、画像のアップロードやマスタデータの取得など、関連する他のAPIが実行中ではないかを必ず確認する。",
+        "input要素のaccept属性はあくまで補助であり、アップロードされた画像が適切か判断するには、ファイルの先頭バイト（マジックバイト）を検証する必要がある。",
+        "非活性ボタンの理由を表示する際は、権限不足やメンテナンス中など、複数の条件が重なった場合に備えて優先順位を設けて一言に絞る。",
+        "日本語の並び替えを厳密に行うには、文字種や濁点の扱いをルール化し、比較関数を共通化して実装する。",
+        "業務システムのローカルストレージには、アカウント切り替えや共用PC環境を想定してユーザーIDをキーに含める必要がある。"
+      ],
+      "signalsUsed": [
+        "deep_technical_explanation",
+        "edge_cases",
+        "real_world_experience",
+        "actionable_steps",
+        "reusable_implementation_pattern"
+      ]
     }
   ]
 }
