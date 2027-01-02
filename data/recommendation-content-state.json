@@ -9849,6 +9849,64 @@
         "database_consistency",
         "code_examples"
       ]
+    },
+    {
+      "articleId": "194cf5f5d58bd0878fef59af0c5775412e1b375787abfecb64e42eb413cef9f0",
+      "summary": "Next.jsアプリケーションにおいて、ブラウザ側で動的に描画していた目次によるレイアウトシフトの課題を解決するため、サーバーサイドで見出しを抽出して静的HTMLに含める手法を解説しています。React 19の仕様変更に伴うリスクや、サーバー・クライアント間での環境差異によるテストの注意点についても網羅されています。",
+      "whyRecommended": "フロントエンドのパフォーマンス最適化において、単なる手法論にとどまらず、Reactのバージョン差異やdangerouslySetInnerHTMLの挙動、テスト環境の落とし穴といった実戦的な深い知見が含まれており、中級以上の開発者にとって非常に価値が高いため。",
+      "learningPoints": [
+        "useEffectでDOMから見出しを抽出する手法は、レンダリング後にレイアウトシフトを引き起こすため、サーバー側でHTMLを解析してあらかじめ目次を生成するアーキテクチャに切り替える。",
+        "React 19ではdangerouslySetInnerHTMLに渡すオブジェクトが再生成されると、内部のHTMLが同一でもDOMの書き直しが発生し、MathJax等で動的に修飾した内容がリセットされる。",
+        "dangerouslySetInnerHTMLへ渡すオブジェクトをuseMemoでメモ化することで、React 19環境下での意図しない再レンダリングやDOMの破壊を防ぐことができる。",
+        "目次を別要素に抽出する際は、リンク内の入れ子リンクや重複するid属性を事前に削除し、構造の整合性を保つ必要がある。",
+        "Next.jsのサーバーコンポーネントとローカルのテスト環境(vitest等)でReactのバージョンが異なる場合があるため、サーバー側での静的生成結果をrenderToStaticMarkupでテストして正当性を担保する。"
+      ],
+      "signalsUsed": [
+        "nextjs",
+        "react",
+        "performance",
+        "deep_technical_explanation",
+        "edge_cases",
+        "reusable_implementation_pattern"
+      ]
+    },
+    {
+      "articleId": "15a7d2bf04713dd4e6026bd8be1b2fe86f07b783f53369b021e6114accf84c4c",
+      "summary": "Nuxtのserver/apiにおける認可チェックの漏れを、ビルド時の静的解析によって防ぐライブラリ「Nuxt BFF Guard」の設計思想を解説した記事です。設定による一括管理ではなく、ハンドラーを直接関数でラップすることで、各エンドポイントのアクセス権限を明示的に定義する手法を紹介しています。",
+      "whyRecommended": "セキュリティチェックを属人的な運用に頼らず、ビルドプロセスに組み込むことで強制化するという実用的なアーキテクチャ設計が学べるためです。Nuxt特有のNitroの挙動や、TypeScriptのAST解析を用いた静的チェックの実装は非常に参考になります。",
+      "learningPoints": [
+        "APIの保護漏れを防ぐために、ルートハンドラーを専用の関数でラップし、明示的にアクセス権限を指定させる構成にすることで、チェック漏れを視覚的に検知できる。",
+        "TypeScriptのコンパイラを用いてファイルを構文木（AST）として解析することで、文字列検索よりも正確に特定の関数の呼び出し有無を判定できる。",
+        "開発中は生産性を考慮して警告のみを表示し、本番ビルド時のみエラーとして停止させる設計にすることで、開発体験と安全性を両立できる。",
+        "認証サーバーへの接続エラー発生時に503を返すことで、フロントエンド側で誤ったサインアウト処理が走るのを回避できる。",
+        "Sec-Fetch-Siteヘッダーを利用することで、ログイン機能を持たないサイトでも、ブラウザからのリクエストと不正なボットアクセスを識別できる。"
+      ],
+      "signalsUsed": [
+        "nuxt_specific",
+        "deep_technical_explanation",
+        "tradeoff_analysis",
+        "operationally_applicable",
+        "reusable_implementation_pattern",
+        "abstract_syntax_tree"
+      ]
+    },
+    {
+      "articleId": "8ff01afc27b5a3d608e4cf5ce1d1c7fbaa8a6d82c5f75b6a3580d18a304fcc59",
+      "summary": "Reactのコンカレントレンダリングがどのように描画の中断・再開を行い、ユーザー体験を最適化しているかを内部構造のFiberやLanesの観点から解説しています。仕組みの理解を通じ、なぜトランジションが重要なのか、そしてパフォーマンスを維持するためのベストプラクティスが明確になります。",
+      "whyRecommended": "ReactのレンダリングエンジンにおけるFiberやLanesの働きをソースコードレベルで詳細に追っており、単なる表面的な知識を超えた深い技術的知見が得られるためです。",
+      "learningPoints": [
+        "Reactは描画作業をFiber単位に分割し、約5ミリ秒ごとにブラウザーへ処理を譲ることで、入力をブロックしないレンダリングを実現しています。",
+        "急ぎの更新（SyncLane）が来ると、作りかけの描画ツリーは一旦捨てられ、急ぎの更新を優先して最初からレンダリングがやり直されます。",
+        "MessageChannel APIが採用されている理由は、setTimeoutのタイマーが持つブラウザー側の4ミリ秒制限（最小待ち時間）を回避し、中断後すぐに再開するためです。",
+        "コンポーネントをmemoで適切に包まないと、トランジション中の描画負荷が減らせず、キー入力のレスポンス低下を招く原因になります。",
+        "トランジションには約5秒の期限が設けられており、期限超過後は割り込みを許可せず、レンダリングを完了させる挙動をとります。"
+      ],
+      "signalsUsed": [
+        "react",
+        "react_fiber_internals",
+        "concurrent_rendering",
+        "performance"
+      ]
     }
   ]
 }
